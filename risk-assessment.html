@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Calculate a transparent, educational onboarding risk score for local demo clients."
+    >
+    <title>Risk Assessment | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="review-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav dashboard-nav" id="primary-navigation" aria-label="Risk assessment navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clients.html" id="risk-clients-navigation-link">Clients</a>
+        <a href="kyc.html">KYC review</a>
+        <a href="documents.html">Documents</a>
+        <a href="risk-assessment.html" id="risk-navigation-link" aria-current="page">Risk assessment</a>
+        <a href="policies.html">Policies</a>
+        <a href="reports.html">Reports</a>
+        <a href="index.html">Project overview</a>
+        <button class="sign-out-button" type="button" data-sign-out>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="review-main page-width" id="main-content" data-risk-page>
+      <p class="review-feedback" id="risk-feedback" role="status" hidden></p>
+
+      <section class="review-heading" aria-labelledby="risk-title">
+        <div>
+          <p class="eyebrow">TRANSPARENT DEMO RULES</p>
+          <h1 id="risk-title">Risk assessment</h1>
+          <p>Calculate a sample score from client and review information.</p>
+        </div>
+        <span class="role-badge" id="risk-role-badge">Demo role</span>
+      </section>
+
+      <p class="risk-disclaimer">
+        Educational rules only. This score is not AI, a security control, legal advice,
+        or a real compliance decision.
+      </p>
+
+      <div class="risk-layout">
+        <section class="review-panel risk-form-panel" id="risk-form-panel" aria-labelledby="risk-form-title">
+          <h2 id="risk-form-title">Assess a client</h2>
+          <p class="risk-panel-intro">
+            KYC and document statuses are read from this client's saved demo record.
+          </p>
+
+          <form class="risk-form" id="risk-form" novalidate>
+            <label for="risk-client">Client</label>
+            <select id="risk-client" name="clientId" required>
+              <option value="">Select a client</option>
+            </select>
+
+            <label for="jurisdiction-risk">Jurisdiction risk</label>
+            <select id="jurisdiction-risk" name="jurisdictionRisk" required>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+
+            <label for="risk-client-type">Client profile</label>
+            <select id="risk-client-type" name="clientType" required>
+              <option value="individual">Individual</option>
+              <option value="domestic_business">Domestic business</option>
+              <option value="international_business">International business</option>
+            </select>
+
+            <p class="form-message" id="risk-form-message" role="alert" hidden></p>
+            <button class="auth-submit" id="calculate-risk" type="submit">
+              Calculate and save score
+            </button>
+          </form>
+
+          <article class="risk-result" id="risk-result" aria-live="polite" hidden>
+            <div class="risk-result-heading">
+              <div>
+                <p class="eyebrow">LATEST RESULT</p>
+                <h3 id="risk-result-client">Client</h3>
+              </div>
+              <span class="risk-result-badge" id="risk-result-level">Low risk</span>
+            </div>
+            <p class="risk-score"><strong id="risk-result-score">0</strong><span> / 12 points</span></p>
+            <p class="risk-result-date" id="risk-result-date"></p>
+            <ul class="risk-factor-list" id="risk-factor-list"></ul>
+          </article>
+        </section>
+
+        <aside class="review-panel risk-rules-panel" aria-labelledby="risk-rules-title">
+          <p class="eyebrow">HOW THE DEMO SCORE WORKS</p>
+          <h2 id="risk-rules-title">Simple point bands</h2>
+          <ul class="risk-rule-list">
+            <li><span>0–3 points</span><strong>Low</strong></li>
+            <li><span>4–7 points</span><strong>Medium</strong></li>
+            <li><span>8–12 points</span><strong>High</strong></li>
+          </ul>
+          <p class="risk-panel-intro">
+            Jurisdiction, client profile, KYC status, and unverified required documents
+            add points. The assessment stores its inputs and a short factor breakdown.
+          </p>
+        </aside>
+      </div>
+
+      <section class="review-panel saved-assessments-panel" aria-labelledby="saved-assessments-title">
+        <div class="review-panel-heading">
+          <div>
+            <h2 id="saved-assessments-title">Client assessments</h2>
+            <p id="assessment-count" aria-live="polite">Loading client assessments...</p>
+          </div>
+        </div>
+        <div class="assessment-list" id="assessment-list" aria-live="polite"></div>
+        <p class="review-empty-state" id="assessment-empty-state" hidden>
+          No client records yet. Add a client to begin a demo assessment.
+        </p>
+      </section>
+
+      <p class="read-only-note review-read-only-note" id="risk-read-only-note" hidden>
+        Onboarding staff can view assessments. Administrators and Compliance reviewers can
+        calculate and save demo scores.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Frontend-only demo &middot; no automated compliance decisions</p>
+      </div>
+    </footer>
+  </body>
+</html>

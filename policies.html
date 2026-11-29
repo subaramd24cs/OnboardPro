@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="View rule-based onboarding recommendations for assessed demo clients."
+    >
+    <title>Policy Recommendations | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="review-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav dashboard-nav" id="primary-navigation" aria-label="Policy navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clients.html" id="policies-clients-navigation-link">Clients</a>
+        <a href="kyc.html">KYC review</a>
+        <a href="documents.html">Documents</a>
+        <a href="risk-assessment.html" id="policies-risk-navigation-link">Risk assessment</a>
+        <a href="policies.html" aria-current="page">Policies</a>
+        <a href="reports.html">Reports</a>
+        <a href="index.html">Project overview</a>
+        <button class="sign-out-button" type="button" data-sign-out>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="review-main page-width" id="main-content" data-policies-page>
+      <p class="review-feedback" id="policies-feedback" role="status" hidden></p>
+
+      <section class="review-heading" aria-labelledby="policies-title">
+        <div>
+          <p class="eyebrow">RULE-BASED GUIDANCE</p>
+          <h1 id="policies-title">Policy recommendations</h1>
+          <p>Review suggested next steps based on each saved demo assessment.</p>
+        </div>
+        <span class="role-badge" id="policies-role-badge">Demo role</span>
+      </section>
+
+      <p class="policy-disclaimer">
+        These examples are fixed demo guidance, not legal advice, production policy,
+        automated decisions, or a substitute for human review.
+      </p>
+
+      <section class="review-panel policies-panel" aria-labelledby="policy-list-title">
+        <div class="review-panel-heading">
+          <div>
+            <h2 id="policy-list-title">Client guidance</h2>
+            <p id="policy-count" aria-live="polite">Loading recommendations...</p>
+          </div>
+          <div class="policy-filters">
+            <label class="review-search" for="policy-search">
+              <span>Search clients</span>
+              <input id="policy-search" type="search" placeholder="Name or email" autocomplete="off">
+            </label>
+            <label class="policy-risk-filter" for="policy-risk-filter">
+              <span>Assessment</span>
+              <select id="policy-risk-filter">
+                <option value="all">All assessments</option>
+                <option value="not_assessed">Not assessed</option>
+                <option value="needs_reassessment">Needs reassessment</option>
+                <option value="low">Low risk</option>
+                <option value="medium">Medium risk</option>
+                <option value="high">High risk</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="policy-list" id="policy-list" aria-live="polite"></div>
+        <p class="review-empty-state" id="policy-empty-state" hidden>
+          No client records yet. Add a client to see recommendations here.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Frontend-only demo &middot; review recommendations with a person</p>
+      </div>
+    </footer>
+  </body>
+</html>

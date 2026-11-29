@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Create a local OnboardPro learning demo account."
+    >
+    <title>Create account | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="auth-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+      <a class="auth-header-link" href="login.html">Sign in</a>
+    </header>
+
+    <main class="auth-main" id="main-content">
+      <section class="auth-card register-card" aria-labelledby="register-title">
+        <p class="eyebrow">GET STARTED</p>
+        <h1 id="register-title">Create your demo account</h1>
+        <p class="auth-intro">Your account is saved in this browser for this learning demo.</p>
+
+        <form class="auth-form" data-auth-form="register" novalidate>
+          <label for="register-name">Full name</label>
+          <input
+            id="register-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="80"
+            required
+          >
+
+          <label for="register-email">Email address</label>
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+          >
+
+          <label for="register-role">Demo role</label>
+          <select id="register-role" name="role" required>
+            <option value="onboarding">Onboarding staff</option>
+            <option value="compliance">Compliance reviewer</option>
+          </select>
+
+          <label for="register-password">Password</label>
+          <input
+            id="register-password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="10"
+            aria-describedby="password-help"
+            required
+          >
+          <small id="password-help" class="field-help">
+            Use at least 10 characters, including an uppercase letter, a lowercase letter, and a number.
+          </small>
+
+          <label for="register-confirm-password">Confirm password</label>
+          <input
+            id="register-confirm-password"
+            name="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            required
+          >
+
+          <p class="form-message" data-form-message role="alert" hidden></p>
+          <button class="auth-submit" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already registered? <a href="login.html">Sign in</a></p>
+        <p class="auth-disclaimer">
+          This demo does not use a server. Browser storage can be inspected or changed,
+          so this is not real authentication.
+        </p>
+      </section>
+    </main>
+
+    <footer class="auth-footer">
+      <a href="index.html">Back to OnboardPro overview</a>
+    </footer>
+  </body>
+</html>

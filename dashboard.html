@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Review OnboardPro demo onboarding statistics and role-specific workspace information."
+    >
+    <title>Dashboard | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="dashboard-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav dashboard-nav" id="primary-navigation" aria-label="Dashboard navigation">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="clients.html" id="dashboard-clients-link">Clients</a>
+        <a href="kyc.html" id="dashboard-kyc-link">KYC review</a>
+        <a href="documents.html" id="dashboard-documents-link">Documents</a>
+        <a href="risk-assessment.html" id="dashboard-risk-link">Risk assessment</a>
+        <a href="policies.html" id="dashboard-policies-link">Policies</a>
+        <a href="reports.html" id="dashboard-reports-link">Reports</a>
+        <a href="#role-workspace" id="role-navigation-link">Workspace</a>
+        <a href="index.html">Project overview</a>
+        <button class="sign-out-button" type="button" data-sign-out>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="dashboard-main page-width" id="main-content" data-dashboard-page>
+      <p class="dashboard-feedback" id="dashboard-feedback" role="alert" hidden></p>
+
+      <section class="dashboard-welcome" id="overview" aria-labelledby="dashboard-title">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h1 id="dashboard-title">Dashboard</h1>
+          <p class="welcome-message" id="welcome-message">Loading your workspace...</p>
+        </div>
+        <span class="role-badge" id="role-badge">Demo role</span>
+      </section>
+
+      <section class="dashboard-stats" aria-labelledby="stats-title">
+        <div class="dashboard-section-heading">
+          <div>
+            <p class="eyebrow">AT A GLANCE</p>
+            <h2 id="stats-title">Onboarding overview</h2>
+          </div>
+          <p class="stats-caption">Counts update from client records saved in this browser.</p>
+        </div>
+
+        <div class="stat-grid" aria-live="polite">
+          <article class="stat-card">
+            <p>Total clients</p>
+            <strong id="stat-total">—</strong>
+            <span>All saved client records</span>
+          </article>
+          <article class="stat-card">
+            <p>Needs review</p>
+            <strong id="stat-review">—</strong>
+            <span>Pending or in progress</span>
+          </article>
+          <article class="stat-card">
+            <p>Completed</p>
+            <strong id="stat-completed">—</strong>
+            <span>Approved onboarding</span>
+          </article>
+          <article class="stat-card">
+            <p>High risk</p>
+            <strong id="stat-high-risk">—</strong>
+            <span>Marked high risk</span>
+          </article>
+        </div>
+
+        <p class="dashboard-empty-state" id="dashboard-empty-state" hidden>
+          No client records yet. Add clients to see their onboarding totals here.
+        </p>
+      </section>
+
+      <section class="role-workspace" id="role-workspace" aria-labelledby="role-workspace-title">
+        <div class="role-workspace-mark" aria-hidden="true">O</div>
+        <div>
+          <p class="eyebrow" id="role-workspace-kicker">ROLE WORKSPACE</p>
+          <h2 id="role-workspace-title">Your workspace</h2>
+          <p id="role-workspace-description">
+            Dashboard information is for this local learning demo.
+          </p>
+        </div>
+      </section>
+
+      <p class="dashboard-disclaimer">
+        Demo only: role selection changes this page's labels and workspace guidance.
+        It does not enforce real permissions or provide production security.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Frontend-only demo &middot; data stays in this browser</p>
+      </div>
+    </footer>
+  </body>
+</html>

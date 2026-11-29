@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Search, filter, and manage client records in the local OnboardPro demo."
+    >
+    <title>Clients | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="clients-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav dashboard-nav" id="primary-navigation" aria-label="Client management navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clients.html" id="clients-navigation-link" aria-current="page">Clients</a>
+        <a href="kyc.html" id="clients-kyc-navigation-link">KYC review</a>
+        <a href="documents.html" id="clients-documents-navigation-link">Documents</a>
+        <a href="risk-assessment.html" id="clients-risk-navigation-link">Risk assessment</a>
+        <a href="policies.html">Policies</a>
+        <a href="reports.html">Reports</a>
+        <a href="index.html">Project overview</a>
+        <button class="sign-out-button" type="button" data-sign-out>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="clients-main page-width" id="main-content" data-clients-page>
+      <p class="client-feedback" id="client-feedback" role="status" hidden></p>
+
+      <section class="clients-heading" aria-labelledby="clients-title">
+        <div>
+          <p class="eyebrow">CLIENT DIRECTORY</p>
+          <h1 id="clients-title">Client records</h1>
+          <p>Keep client details and onboarding status organized in this browser.</p>
+        </div>
+        <span class="role-badge" id="clients-role-badge">Demo role</span>
+      </section>
+
+      <div class="clients-layout">
+        <section class="records-panel" aria-labelledby="records-title">
+          <div class="records-heading">
+            <div>
+              <h2 id="records-title">All clients</h2>
+              <p id="records-count" aria-live="polite">Loading client records...</p>
+            </div>
+          </div>
+
+          <div class="client-filters">
+            <label class="search-field" for="client-search">
+              <span>Search clients</span>
+              <input
+                id="client-search"
+                type="search"
+                placeholder="Name, email, or company"
+                autocomplete="off"
+              >
+            </label>
+
+            <label for="status-filter">
+              <span>Status</span>
+              <select id="status-filter">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in_progress">In progress</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </label>
+
+            <label for="risk-filter">
+              <span>Risk</span>
+              <select id="risk-filter">
+                <option value="all">All risk levels</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <button class="clear-filters-button" type="button" id="clear-filters">
+              Clear filters
+            </button>
+          </div>
+
+          <div class="client-list" id="client-list" aria-live="polite"></div>
+          <p class="client-empty-state" id="client-empty-state" hidden></p>
+        </section>
+
+        <aside class="client-form-panel" id="client-form-panel" aria-labelledby="client-form-title">
+          <p class="eyebrow">CLIENT DETAILS</p>
+          <h2 id="client-form-title">Add a client</h2>
+          <p class="form-intro">Fields marked required are needed to save a client record.</p>
+
+          <form class="client-form" id="client-form" novalidate>
+            <label for="client-name">Client name <span aria-hidden="true">*</span></label>
+            <input id="client-name" name="name" type="text" maxlength="100" required>
+
+            <label for="client-email">Email address <span aria-hidden="true">*</span></label>
+            <input id="client-email" name="email" type="email" maxlength="254" required>
+
+            <label for="client-company">Company</label>
+            <input id="client-company" name="company" type="text" maxlength="100">
+
+            <label for="client-status">Onboarding status</label>
+            <select id="client-status" name="status" required>
+              <option value="pending">Pending</option>
+              <option value="in_progress">In progress</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+
+            <label for="client-risk">Risk level</label>
+            <select id="client-risk" name="riskLevel" required>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+
+            <p class="form-message" id="client-form-message" role="alert" hidden></p>
+            <button class="auth-submit" id="save-client" type="submit">Save client</button>
+            <button class="cancel-edit-button" id="cancel-edit" type="button" hidden>
+              Cancel editing
+            </button>
+          </form>
+
+          <p class="client-data-note">
+            Demo only: client details are saved in this browser, not in a secure database.
+            Do not enter real or sensitive information.
+          </p>
+        </aside>
+
+        <p class="read-only-note" id="read-only-note" hidden>
+          Compliance reviewers can search and review demo records. Only Administrators
+          and Onboarding staff can add, edit, or delete them.
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Frontend-only demo &middot; client records stay in this browser</p>
+      </div>
+    </footer>
+  </body>
+</html>

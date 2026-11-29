@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Review Local Storage onboarding summaries and export demo client records as CSV."
+    >
+    <title>Reports | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="review-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav dashboard-nav" id="primary-navigation" aria-label="Reports navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clients.html" id="reports-clients-navigation-link">Clients</a>
+        <a href="kyc.html">KYC review</a>
+        <a href="documents.html">Documents</a>
+        <a href="risk-assessment.html" id="reports-risk-navigation-link">Risk assessment</a>
+        <a href="policies.html">Policies</a>
+        <a href="reports.html" aria-current="page">Reports</a>
+        <a href="index.html">Project overview</a>
+        <button class="sign-out-button" type="button" data-sign-out>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="review-main page-width" id="main-content" data-reports-page>
+      <p class="review-feedback" id="reports-feedback" role="status" hidden></p>
+
+      <section class="review-heading report-heading" aria-labelledby="reports-title">
+        <div>
+          <p class="eyebrow">LOCAL WORKSPACE SUMMARY</p>
+          <h1 id="reports-title">Reports &amp; exports</h1>
+          <p>Review onboarding progress and download a CSV snapshot of saved client records.</p>
+        </div>
+        <span class="role-badge" id="reports-role-badge">Demo role</span>
+      </section>
+
+      <p class="policy-disclaimer">
+        This report reads this browser's Local Storage only. It is a demo summary, not a
+        compliance report or secure data store. Review exported values before sharing.
+      </p>
+
+      <section class="report-toolbar" aria-label="Report actions">
+        <p id="report-generated-at" aria-live="polite">Report has not been refreshed yet.</p>
+        <div class="report-actions">
+          <button class="secondary-button" id="refresh-report" type="button">Refresh report</button>
+          <button class="auth-submit" id="export-clients-csv" type="button">Export clients as CSV</button>
+        </div>
+      </section>
+
+      <section class="report-summary-grid" aria-label="Onboarding totals">
+        <article class="report-stat-card">
+          <span>Total clients</span>
+          <strong id="report-total-clients">0</strong>
+          <p>Saved client records</p>
+        </article>
+        <article class="report-stat-card">
+          <span>Needs review</span>
+          <strong id="report-needs-review">0</strong>
+          <p>Pending or in progress</p>
+        </article>
+        <article class="report-stat-card">
+          <span>Completed</span>
+          <strong id="report-completed">0</strong>
+          <p>Approved onboarding</p>
+        </article>
+        <article class="report-stat-card">
+          <span>High risk</span>
+          <strong id="report-high-risk">0</strong>
+          <p>Marked high risk; stale scores are excluded</p>
+        </article>
+      </section>
+
+      <div class="report-grid">
+        <section class="review-panel report-panel" aria-labelledby="report-onboarding-title">
+          <h2 id="report-onboarding-title">Onboarding status</h2>
+          <p class="report-panel-intro">Client records grouped by their saved onboarding status.</p>
+          <div class="report-table-scroll">
+            <table class="report-table">
+              <thead>
+                <tr><th scope="col">Status</th><th scope="col">Clients</th></tr>
+              </thead>
+              <tbody id="report-onboarding-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="review-panel report-panel" aria-labelledby="report-kyc-title">
+          <h2 id="report-kyc-title">KYC status</h2>
+          <p class="report-panel-intro">KYC review progress for the saved demo clients.</p>
+          <div class="report-table-scroll">
+            <table class="report-table">
+              <thead>
+                <tr><th scope="col">Status</th><th scope="col">Clients</th></tr>
+              </thead>
+              <tbody id="report-kyc-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="review-panel report-panel" aria-labelledby="report-risk-title">
+          <h2 id="report-risk-title">Risk assessments</h2>
+          <p class="report-panel-intro">Only current assessments are included in risk bands.</p>
+          <div class="report-table-scroll">
+            <table class="report-table">
+              <thead>
+                <tr><th scope="col">Assessment</th><th scope="col">Clients</th></tr>
+              </thead>
+              <tbody id="report-risk-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="review-panel report-panel" aria-labelledby="report-documents-title">
+          <h2 id="report-documents-title">Required documents</h2>
+          <p class="report-panel-intro">Verified counts for each required document type.</p>
+          <div class="report-table-scroll">
+            <table class="report-table">
+              <thead>
+                <tr><th scope="col">Document</th><th scope="col">Verified</th></tr>
+              </thead>
+              <tbody id="report-document-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Frontend-only demo &middot; summaries use browser Local Storage</p>
+      </div>
+    </footer>
+  </body>
+</html>

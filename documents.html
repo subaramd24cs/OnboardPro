@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Track onboarding document statuses for client records in the local OnboardPro demo."
+    >
+    <title>Documents | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="review-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav dashboard-nav" id="primary-navigation" aria-label="Documents navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clients.html" id="documents-clients-navigation-link">Clients</a>
+        <a href="kyc.html" id="documents-kyc-navigation-link">KYC review</a>
+        <a href="documents.html" id="documents-navigation-link" aria-current="page">Documents</a>
+        <a href="risk-assessment.html" id="documents-risk-navigation-link">Risk assessment</a>
+        <a href="policies.html">Policies</a>
+        <a href="reports.html">Reports</a>
+        <a href="index.html">Project overview</a>
+        <button class="sign-out-button" type="button" data-sign-out>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="review-main page-width" id="main-content" data-documents-page>
+      <p class="review-feedback" id="documents-feedback" role="status" hidden></p>
+
+      <section class="review-heading" aria-labelledby="documents-title">
+        <div>
+          <p class="eyebrow">ONBOARDING CHECKLIST</p>
+          <h1 id="documents-title">Document tracking</h1>
+          <p>Follow required document statuses for each client.</p>
+        </div>
+        <span class="role-badge" id="documents-role-badge">Demo role</span>
+      </section>
+
+      <p class="documents-disclaimer">
+        This checklist tracks status only. It does not upload, read, or securely store document files.
+      </p>
+
+      <section class="review-panel documents-panel" aria-labelledby="document-list-title">
+        <div class="review-panel-heading">
+          <div>
+            <h2 id="document-list-title">Required documents</h2>
+            <p id="documents-record-count" aria-live="polite">Loading client records...</p>
+          </div>
+          <label class="review-search" for="documents-search">
+            <span>Search clients</span>
+            <input id="documents-search" type="search" placeholder="Name or email" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="document-client-list" id="document-client-list" aria-live="polite"></div>
+        <p class="review-empty-state" id="documents-empty-state" hidden>
+          No client records yet. Add a client before tracking required documents.
+        </p>
+      </section>
+
+      <p class="read-only-note review-read-only-note" id="documents-read-only-note" hidden>
+        Onboarding staff can view document progress. Administrators and Compliance reviewers
+        can update these demo statuses.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Frontend-only demo &middot; status metadata stays in this browser</p>
+      </div>
+    </footer>
+  </body>
+</html>

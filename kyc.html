@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Review and update KYC statuses for client records in the local OnboardPro demo."
+    >
+    <title>KYC Review | OnboardPro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="review-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav dashboard-nav" id="primary-navigation" aria-label="KYC navigation">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="clients.html" id="kyc-clients-navigation-link">Clients</a>
+        <a href="kyc.html" id="kyc-navigation-link" aria-current="page">KYC review</a>
+        <a href="documents.html" id="kyc-documents-navigation-link">Documents</a>
+        <a href="risk-assessment.html" id="kyc-risk-navigation-link">Risk assessment</a>
+        <a href="policies.html">Policies</a>
+        <a href="reports.html">Reports</a>
+        <a href="index.html">Project overview</a>
+        <button class="sign-out-button" type="button" data-sign-out>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="review-main page-width" id="main-content" data-kyc-page>
+      <p class="review-feedback" id="kyc-feedback" role="status" hidden></p>
+
+      <section class="review-heading" aria-labelledby="kyc-title">
+        <div>
+          <p class="eyebrow">CUSTOMER VERIFICATION</p>
+          <h1 id="kyc-title">KYC review</h1>
+          <p>Track each client's demo verification progress.</p>
+        </div>
+        <span class="role-badge" id="kyc-role-badge">Demo role</span>
+      </section>
+
+      <section class="review-panel" aria-labelledby="kyc-list-title">
+        <div class="review-panel-heading">
+          <div>
+            <h2 id="kyc-list-title">Client verification status</h2>
+            <p id="kyc-record-count" aria-live="polite">Loading client records...</p>
+          </div>
+          <label class="review-search" for="kyc-search">
+            <span>Search clients</span>
+            <input id="kyc-search" type="search" placeholder="Name or email" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="kyc-list" id="kyc-list" aria-live="polite"></div>
+        <p class="review-empty-state" id="kyc-empty-state" hidden>
+          No client records yet. Add a client before tracking KYC progress.
+        </p>
+      </section>
+
+      <p class="read-only-note review-read-only-note" id="kyc-read-only-note" hidden>
+        Onboarding staff can view KYC progress. Administrators and Compliance reviewers
+        can update these demo statuses.
+      </p>
+      <p class="review-data-note">
+        Status tracking only. This frontend demo does not verify identities or store real KYC documents.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Frontend-only demo &middot; data stays in this browser</p>
+      </div>
+    </footer>
+  </body>
+</html>

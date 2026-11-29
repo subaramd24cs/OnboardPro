@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="OnboardPro is a frontend demo concept for organizing client onboarding workflows."
+    >
+    <title>OnboardPro | Client onboarding, made clear</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="#overview" aria-label="OnboardPro home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Onboard<span class="brand-accent">Pro</span></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#modules">Platform modules</a>
+        <a href="#demo-note">Demo scope</a>
+        <a href="login.html" data-auth-link="login">Sign in</a>
+        <a class="nav-action" href="register.html" data-auth-link="register">Create account</a>
+        <span class="auth-nav-content" id="auth-nav-content"></span>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <p class="auth-feedback page-width" id="auth-feedback" role="status" hidden></p>
+      <section class="hero page-width" id="overview" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Client onboarding workspace</p>
+          <h1 id="hero-title">A clearer start for every client relationship.</h1>
+          <p class="hero-description">
+            OnboardPro brings client details, verification steps, and onboarding
+            progress into one approachable workspace.
+          </p>
+          <a class="primary-link" href="#modules">
+            Explore the platform
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <p class="hero-caption">A learning project built one module at a time.</p>
+        </div>
+
+        <aside class="welcome-card" aria-label="Onboarding workflow preview">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">WORKSPACE PREVIEW</p>
+              <h2>Start with a clear process</h2>
+            </div>
+            <span class="preview-icon" aria-hidden="true">&#10003;</span>
+          </div>
+          <ol class="workflow-list">
+            <li>
+              <span class="step-number">01</span>
+              <span><strong>Collect client details</strong><small>Keep key information organized</small></span>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <span><strong>Review onboarding items</strong><small>Track checks and documents</small></span>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <span><strong>See progress at a glance</strong><small>Understand what needs attention</small></span>
+            </li>
+          </ol>
+          <p class="preview-note">Illustrative workflow &middot; no client data is shown</p>
+        </aside>
+      </section>
+
+      <section class="modules-section" id="modules" aria-labelledby="modules-title">
+        <div class="page-width">
+          <div class="section-heading">
+            <p class="eyebrow">THE PLATFORM</p>
+            <h2 id="modules-title">One onboarding journey, connected steps.</h2>
+            <p>Explore the main areas of the onboarding demo.</p>
+          </div>
+
+          <div class="module-grid">
+            <article class="module-card">
+              <span class="module-icon clients-icon" aria-hidden="true">01</span>
+              <h3>Client records</h3>
+              <p>Organize client profiles and follow their onboarding progress.</p>
+            </article>
+            <article class="module-card">
+              <span class="module-icon checks-icon" aria-hidden="true">02</span>
+              <h3>KYC &amp; documents</h3>
+              <p>Keep verification and document review steps easy to follow.</p>
+            </article>
+            <article class="module-card">
+              <span class="module-icon insights-icon" aria-hidden="true">03</span>
+              <h3>Risk &amp; reports</h3>
+              <p>Present demo assessments, recommendations, and summaries.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-note page-width" id="demo-note" aria-labelledby="demo-title">
+        <div class="demo-note-mark" aria-hidden="true">i</div>
+        <div>
+          <h2 id="demo-title">A frontend-only learning demo</h2>
+          <p>
+            This demo uses browser Local Storage and is not a production onboarding
+            or security system.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width footer-content">
+        <a class="brand footer-brand" href="#overview">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Onboard<span class="brand-accent">Pro</span></span>
+        </a>
+        <p>Client onboarding, explained one step at a time.</p>
+      </div>
+    </footer>
+  </body>
+</html>

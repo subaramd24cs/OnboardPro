@@ -1,0 +1,25 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and tooling state
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Generated files and caches
+*.log
+coverage/
+node_modules/
+__pycache__/
+.pytest_cache/
+.cache/
