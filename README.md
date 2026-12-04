@@ -123,9 +123,9 @@ GitHub Pages has been selected, but deployment is **not complete**. The reposito
 
 ## Developer
 
-- **Name:** [Your Name]
-- **Course / internship:** [Your Course or Internship Program]
-- **Contact:** [Your Email or Preferred Contact]
+- **Name:** [SUBARAM D]
+- **Course / internship:** [Full Stack Web Development Internship]
+- **Contact:** [subaram022007@gmail.com]
 
 Replace these placeholders with your own details before submitting the project. Live deployment has not been completed.
 
